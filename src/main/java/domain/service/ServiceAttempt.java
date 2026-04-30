@@ -1,5 +1,6 @@
 package domain.service;
 
+import domain.exceptions.GameNotActiveException;
 import domain.model.attempt.Attempt;
 import domain.model.attempt.AttemptResoult;
 import domain.model.game.Game;
@@ -12,11 +13,13 @@ import java.util.UUID;
 @Component
 public class ServiceAttempt {
 
-    @Autowired
     private WordRepository wordRepository;
-
-    @Autowired
     private GameRepository gameRepository;
+    @Autowired
+    public ServiceAttempt(WordRepository wordRepository, GameRepository gameRepository){
+        this.wordRepository = wordRepository;
+        this.gameRepository = gameRepository;
+    }
 
     private static final char LET_TRUE = '!';
     private static final char LET_FALSE = 'X';
@@ -51,11 +54,16 @@ public class ServiceAttempt {
         return result;
     }
 
-    public Game processAttempt(UUID gameUuid, Attempt attempt) {
-        Game game = gameRepository.findByUuid(gameUuid); //тоже игры может не быть
+    public Game processAttempt(UUID gameUuid, String word) {
+        Attempt attempt = createAttempt(word);
+        Game game = gameRepository.findByUuid(gameUuid);
 
         if (!game.isGameActive()) { //Заглушка, потом поправить
-            return game;
+            try {
+                throw new GameNotActiveException();
+            } catch (GameNotActiveException e) {
+                throw new RuntimeException(e);
+            }
         }
 
         AttemptResoult attemptResoult;
@@ -78,7 +86,7 @@ public class ServiceAttempt {
             game.cntUp();
         }
         game.addResList(attemptResoult);
-        gameRepository.saveGame(game); //реп игры в сервисе попытки, некруто, да
+        gameRepository.saveGame(game);
         return game;
     }
 

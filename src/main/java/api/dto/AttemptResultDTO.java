@@ -1,6 +1,5 @@
 package api.dto;
 
-import domain.model.attempt.AttemptResoult;
 import domain.service.Code;
 
 public class AttemptResultDTO {
@@ -9,12 +8,6 @@ public class AttemptResultDTO {
     private Code status;
     private int attemptNumber;
 
-    public AttemptResultDTO(AttemptResoult attemptResoult) {
-        this.attempt = attemptResoult.getAttempt().getAttempt();
-        this.result = attemptResoult.getAttemptResoult();
-        this.status = attemptResoult.getStatusCode();
-        this.attemptNumber = attemptResoult.getCnt();
-    }
 
     public String getAttempt() { return attempt; }
     public void setAttempt(String attempt) { this.attempt = attempt; }

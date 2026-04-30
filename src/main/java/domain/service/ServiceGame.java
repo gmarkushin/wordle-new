@@ -1,22 +1,26 @@
 package domain.service;
 
-import domain.model.attempt.Attempt;
-import domain.model.attempt.AttemptResoult;
+import domain.exceptions.GameListEmpty;
 import domain.model.game.Game;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
+import domain.exceptions.GameNotFoundException;
 
 @Component
 public class ServiceGame {
-    @Autowired
+
     private GameRepository gameRepository;
-    @Autowired
     private WordRepository wordRepository;
+
+    @Autowired
+    public ServiceGame(GameRepository gameRepository, WordRepository wordRepository){
+        this.gameRepository = gameRepository;
+        this.wordRepository = wordRepository;
+    }
 
     @Value("${count.maxattempt}")
     private int maxattempts;
@@ -46,10 +50,25 @@ public class ServiceGame {
     }
 
     public Game getGameUUID(UUID uuid){
-        return gameRepository.findByUuid(uuid);
+        Optional<Game> gameOptional = Optional.ofNullable(gameRepository.findByUuid(uuid));
+        if (gameOptional.isEmpty()) {
+            try {
+                throw new GameNotFoundException(uuid);
+            } catch (GameNotFoundException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return gameOptional.get();
     }
 
     public List<Game> getAllGames() {
+        if (gameRepository.gamelist().isEmpty()){
+            try {
+                throw new GameListEmpty();
+            } catch (GameListEmpty e) {
+                throw new RuntimeException(e);
+            }
+        }
         return gameRepository.gamelist();
     }
 

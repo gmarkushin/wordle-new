@@ -15,7 +15,7 @@ public class GameRepository implements domain.service.GameRepository {
     private final List<UUID> gameOrder = new ArrayList<>();
 
     @Value("${path.dictsecretwordtxt}")
-    private String dict_secret_path;
+    private String dictSecretPath;
 
     public void saveGame(Game game) {
         UUID uuid = game.getUid();

@@ -1,10 +1,9 @@
 package domain.model.attempt;
 
-import org.springframework.beans.factory.annotation.Value;
 
 public class Attempt {
-    private String attempt;
 
+    private String attempt;
     private int maxLetters;
 
     public boolean validAttempt() {

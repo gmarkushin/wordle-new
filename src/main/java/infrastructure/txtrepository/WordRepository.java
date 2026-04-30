@@ -14,6 +14,7 @@ public class WordRepository implements domain.service.WordRepository {
     @Value("${path.dictsecretwordtxt}")
     private String dict_secret_path;
     private List<String> words;
+    private List<String> dictWords;
     @Autowired
     private TxtRepository txtRepository;
     private Random random = new Random();
@@ -24,15 +25,11 @@ public class WordRepository implements domain.service.WordRepository {
     @PostConstruct
     public void init() {
         words = txtRepository.dictSecretWords(dict_secret_path);
-        System.out.println("Загружено секретных слов: " + words.size());
-
-        if (words.isEmpty()) {
-            System.err.println("ВНИМАНИЕ: Словарь секретных слов пуст! Путь: " + dict_secret_path);
-        }
+        dictWords = txtRepository.dictSecretWords(dict_path);
     }
 
     public boolean wordExists(String word){
-        return txtRepository.dictSecretWords(dict_path).contains(word);
+        return dictWords.contains(word);
     }
 
     public String getRandomWord() {

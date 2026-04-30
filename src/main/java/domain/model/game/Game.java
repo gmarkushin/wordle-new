@@ -11,7 +11,9 @@ public class Game {
     private String hiddenWord;
     private UUID uid;
     private int maxattempts;
-    private boolean gameActive; // Добавляем поле для состояния игры
+    private boolean gameActive;
+    private StausGame stausGame;
+
 
     public Game(String hiddenWord, int maxattempts){
         this.hiddenWord = hiddenWord;
@@ -19,7 +21,8 @@ public class Game {
         this.resList = new ArrayList<>();
         this.uid = UUID.randomUUID(); //直接用 UUID.randomUUID()
         this.maxattempts = maxattempts;
-        this.gameActive = true; // Игра активна при создании
+        this.gameActive = true;
+        this.stausGame = StausGame.IS_ACTIVE;
     }
 
     public void setCnt(int cnt) {
@@ -42,8 +45,10 @@ public class Game {
         resList.add(attemptResoult);
         if (attemptResoult.getStatusCode() == domain.service.Code.WIN_ATTEMPT) {
             this.gameActive = false;
+            this.stausGame = StausGame.NOt_ACTIVE;
         } else if (cnt >= maxattempts) {
             this.gameActive = false;
+            this.stausGame = StausGame.NOt_ACTIVE;
         }
     }
 
@@ -61,6 +66,7 @@ public class Game {
 
     public void finishGame() {
         this.gameActive = false;
+        this.stausGame = StausGame.NOt_ACTIVE;
     }
 
     public void cntUp() {

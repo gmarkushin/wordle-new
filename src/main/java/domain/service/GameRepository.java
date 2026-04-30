@@ -9,6 +9,6 @@ public interface GameRepository {
     void saveGame(Game game);
     void addResList(AttemptResoult attemptResoult);
     Game getLastGame();
-    Game findByUuid(UUID uuid);
+    Game findByUuid(UUID uuid); // ОптиАнал сюда
     List<Game> gamelist();
 }
