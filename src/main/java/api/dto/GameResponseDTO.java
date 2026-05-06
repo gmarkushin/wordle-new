@@ -11,7 +11,7 @@ public class GameResponseDTO {
     private UUID id;
     private int currentAttempt;
     private int maxAttempts;
-    private List<AttemptResoult> attempts;
+    private List<AttemptResoult> attempts; //нельзя модельку
     private boolean gameActive;
     private String message;
     private String hiddenWord;

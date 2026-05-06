@@ -1,25 +1,30 @@
 package domain.service;
 
-import domain.exceptions.GameListEmpty;
 import domain.model.game.Game;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
 import domain.exceptions.GameNotFoundException;
+
 
 @Component
 public class ServiceGame {
 
     private GameRepository gameRepository;
     private WordRepository wordRepository;
+    private MessageSource messageSource;
 
     @Autowired
-    public ServiceGame(GameRepository gameRepository, WordRepository wordRepository){
+    public ServiceGame(GameRepository gameRepository, WordRepository wordRepository, MessageSource messageSource){
         this.gameRepository = gameRepository;
         this.wordRepository = wordRepository;
+        this.messageSource = messageSource;
     }
 
     @Value("${count.maxattempt}")
@@ -52,23 +57,13 @@ public class ServiceGame {
     public Game getGameUUID(UUID uuid){
         Optional<Game> gameOptional = Optional.ofNullable(gameRepository.findByUuid(uuid));
         if (gameOptional.isEmpty()) {
-            try {
-                throw new GameNotFoundException(uuid);
-            } catch (GameNotFoundException e) {
-                throw new RuntimeException(e);
-            }
+            Locale locale = LocaleContextHolder.getLocale();
+            throw new GameNotFoundException(messageSource.getMessage("game.notfound", null, locale));
         }
         return gameOptional.get();
     }
 
     public List<Game> getAllGames() {
-        if (gameRepository.gamelist().isEmpty()){
-            try {
-                throw new GameListEmpty();
-            } catch (GameListEmpty e) {
-                throw new RuntimeException(e);
-            }
-        }
         return gameRepository.gamelist();
     }
 

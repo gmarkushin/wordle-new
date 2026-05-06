@@ -17,20 +17,19 @@ import java.util.UUID;
 public class GameController {
 
     private ServiceGame serviceGame;
-    private ServiceAttempt serviceAttempt;
+
     @Autowired
     public GameController(ServiceGame serviceGame, ServiceAttempt serviceAttempt){
         this.serviceGame = serviceGame;
-        this.serviceAttempt = serviceAttempt;
     }
 
-    @PostMapping("/")
+    @PostMapping
     public GameResponseDTO createGameResponseDTO() {
         Game game = serviceGame.createGame();
         return ConverterGameRequestDto.convertGameToResponseRequestDto(game);
     }
 
-    @GetMapping("/")
+    @GetMapping
     public List<GameResponseDTO> getAllGames() {
         List<Game> games = serviceGame.getAllGames();
         List<GameResponseDTO> listGamesDTO = ConverterGameRequestDto.convertGameListToResponseListDto(games);
@@ -39,7 +38,8 @@ public class GameController {
 
     @GetMapping("/{id}")
     public GameResponseDTO getGameid(@PathVariable UUID id) {
-        return ConverterGameRequestDto.convertGameToResponseRequestDto(serviceGame.getGameUUID(id));
+        Game foundedGame = serviceGame.getGameUUID(id);
+        return ConverterGameRequestDto.convertGameToResponseRequestDto(foundedGame);
     }
 
 }

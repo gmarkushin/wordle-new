@@ -1,14 +1,12 @@
 package api.controller;
 
 import api.converter.ConverterGameRequestDto;
+import api.dto.CreateAttemptDto;
 import api.dto.GameResponseDTO;
 import domain.model.game.Game;
 import domain.service.ServiceAttempt;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
@@ -24,12 +22,10 @@ public class AttemptController {
     }
 
 
-    @PostMapping("/")
-    public GameResponseDTO makeAttempt(@RequestParam("word") String word, @RequestParam("gameid") UUID gameid){
-
-        Game updatedGame = serviceAttempt.processAttempt(gameid, word);
+    @PostMapping
+    public GameResponseDTO makeAttempt(@RequestBody CreateAttemptDto createAttemptDto){
+        Game updatedGame = serviceAttempt.processAttempt(createAttemptDto.getGameid(), createAttemptDto.getWord());
         return ConverterGameRequestDto.convertGameToResponseRequestDto(updatedGame);
-
     }
 
 }

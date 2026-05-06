@@ -6,8 +6,11 @@ import domain.model.attempt.AttemptResoult;
 import domain.model.game.Game;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
+import java.util.Locale;
 import java.util.UUID;
 
 @Component
@@ -15,10 +18,12 @@ public class ServiceAttempt {
 
     private WordRepository wordRepository;
     private GameRepository gameRepository;
+    private MessageSource messageSource;
     @Autowired
-    public ServiceAttempt(WordRepository wordRepository, GameRepository gameRepository){
+    public ServiceAttempt(WordRepository wordRepository, GameRepository gameRepository, MessageSource messageSource){
         this.wordRepository = wordRepository;
         this.gameRepository = gameRepository;
+        this.messageSource = messageSource;
     }
 
     private static final char LET_TRUE = '!';
@@ -58,12 +63,9 @@ public class ServiceAttempt {
         Attempt attempt = createAttempt(word);
         Game game = gameRepository.findByUuid(gameUuid);
 
-        if (!game.isGameActive()) { //Заглушка, потом поправить
-            try {
-                throw new GameNotActiveException();
-            } catch (GameNotActiveException e) {
-                throw new RuntimeException(e);
-            }
+        if (!game.isGameActive()) {
+            Locale locale = LocaleContextHolder.getLocale();
+            throw new GameNotActiveException(messageSource.getMessage("game.notactive",null, locale));
         }
 
         AttemptResoult attemptResoult;

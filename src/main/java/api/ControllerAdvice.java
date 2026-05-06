@@ -11,14 +11,15 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class ControllerAdvice {
     @ExceptionHandler(GameNotFoundException.class)
-    @ResponseStatus // Возворащать статус
+    @ResponseStatus(HttpStatus.NOT_FOUND)
     public static ErrorResponse ErrGameNF(GameNotFoundException err){
-        return new ErrorResponse(HttpStatus.NOT_FOUND.value(), err.getMessage());
+        return new ErrorResponse(err.getMessage());
     }
 
     @ExceptionHandler(GameNotActiveException.class)
+    @ResponseStatus(HttpStatus.LOCKED)
     public static ErrorResponse ErrGameNoActive(GameNotActiveException err){
-      return new ErrorResponse(HttpStatus.I_AM_A_TEAPOT.value(), err.getMessage());
+      return new ErrorResponse(err.getMessage());
     }
 
 }

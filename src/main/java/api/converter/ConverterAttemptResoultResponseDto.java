@@ -12,7 +12,6 @@ public class ConverterAttemptResoultResponseDto {
            attemptResultDTO.setAttemptNumber(attemptResoult.getCnt());
            return attemptResultDTO;
        }
-
        //конвертер для списка тут
 
 }
